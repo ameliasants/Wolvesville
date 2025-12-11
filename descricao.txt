@@ -1,0 +1,147 @@
+
+================================================================================
+                            ESTRUTURA DO PROJETO
+================================================================================
+
+O projeto é composto pelos seguintes arquivos:
+
+ARQUIVOS PRINCIPAIS:
+  - main.c         → Função principal e configuração do jogo
+  - jogo.c         → Lógica do jogo (fases, personagens, sorteio)
+  - jogo.h         → Declarações das funções e structs do jogo
+  - arquivos.c     → Funções para salvar/carregar configurações
+  - arquivos.h     → Declarações das funções de arquivo
+
+ARQUIVOS GERADOS:
+  - config.txt     → Armazena a última configuração do jogo
+  - pontuacoes.txt → Armazena as pontuações finais dos jogadores
+  - cidade_dorme.exe (Windows) ou cidade_dorme (Linux) → Executável
+
+
+================================================================================
+                        COMO COMPILAR O JOGO
+================================================================================
+
+COMPILAÇÃO BÁSICA:
+------------------
+Windows (MinGW/GCC):
+  gcc main.c jogo.c arquivos.c -o cidade_dorme
+
+Linux/Mac:
+  gcc main.c jogo.c arquivos.c -o cidade_dorme
+
+
+
+================================================================================
+                          COMO EXECUTAR O JOGO
+================================================================================
+
+Windows PowerShell:
+  .\cidade_dorme.exe
+
+Windows CMD:
+  cidade_dorme.exe
+
+Linux/Mac:
+  ./cidade_dorme
+
+
+================================================================================
+                      PERSONAGENS IMPLEMENTADOS
+================================================================================
+
+1. ASSASSINO
+   - Objetivo: Eliminar jogadores sem ser descoberto
+   - Poder: Durante a noite, pode eliminar um jogador
+   - Time: Assassinos
+   - Vitória: Quando assassinos >= inocentes
+
+2. DETETIVE
+   - Objetivo: Descobrir e eliminar os assassinos
+   - Poder: A cada rodada, pode investigar um jogador
+   - Time: Inocentes
+   - Vitória: Quando todos os assassinos forem eliminados
+
+3. ANJO
+   - Objetivo: Proteger inocentes
+   - Poder: Durante a noite, pode proteger um jogador da morte
+   - Time: Inocentes
+   - Vitória: Quando todos os assassinos forem eliminados
+
+4. CAÇADOR
+   - Objetivo: Eliminar assassinos
+   - Poder: Se for eliminado, pode levar outro jogador junto
+   - Time: Inocentes
+   - Vitória: Quando todos os assassinos forem eliminados
+   - ESPECIAL: Poder ativa ao morrer (votação ou noite)
+
+5. LOUCO
+   - Objetivo: Ser eliminado pela votação
+   - Poder: Nenhum
+   - Time: Neutro (não conta para vitória de ninguém)
+   - Vitória: Vitória SOLO quando eliminado por VOTAÇÃO
+   - IMPORTANTE: Se morrer à noite, PERDE
+
+6. ALDEÃO/CIDADÃO
+   - Objetivo: Descobrir e eliminar assassinos
+   - Poder: Nenhum poder especial
+   - Time: Inocentes
+   - Vitória: Quando todos os assassinos forem eliminados
+
+
+================================================================================
+                         COMO O JOGO FUNCIONA
+================================================================================
+
+FASE 1: CADASTRO
+  - Digite o número de jogadores (mínimo 4)
+  - Digite o nome de cada jogador
+
+FASE 2: CONFIGURAÇÃO
+  - Escolha quantos personagens de cada tipo
+  - O sistema calcula automaticamente quantos aldeões sobram
+
+FASE 3: SORTEIO
+  - Os papéis são sorteados aleatoriamente
+  - Cada jogador vê seu papel individualmente
+
+FASE 4: JOGO (Loop de Rodadas)
+  
+  FASE NOTURNA:
+    1. Assassinos acordam e escolhem uma vítima
+    2. Anjo acorda e escolhe quem proteger
+    3. Detetive acorda e investiga um jogador
+  
+  FASE DIURNA:
+    1. Revelação de quem morreu (se houver)
+    2. Votação: todos votam em quem eliminar
+    3. Revelação do papel do eliminado
+    4. Poder do Caçador ativa (se eliminado)
+    5. Verificação de vitória do Louco (se votado)
+  
+  VERIFICAÇÃO DE VITÓRIA:
+    - Assassinos vencem se >= inocentes
+    - Inocentes vencem se todos assassinos eliminados
+    - Louco vence se for eliminado por votação
+
+FASE 5: PONTUAÇÃO FINAL
+  - Vencedores recebem 3 pontos
+  - Aldeões sobreviventes recebem 1 ponto por rodada
+  - Louco recebe 100 pontos se vencer
+
+
+================================================================================
+                        VALIDAÇÕES IMPLEMENTADAS
+================================================================================
+
+✓ Entrada de números: Valida se o usuário digitou número ou letra
+✓ Mínimo de jogadores: Exige pelo menos 4 jogadores
+✓ Soma de personagens: Não permite mais personagens que jogadores
+✓ Votação: Não pode votar em si mesmo
+✓ Escolhas: Valida se o jogador escolhido está ativo
+✓ Buffer de entrada: Limpa buffer para evitar loops infinitos
+
+
+
+
+
